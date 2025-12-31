@@ -1,0 +1,411 @@
+/* =====================================================
+   LUMA-INSPIRED PREMIUM DARK THEME
+   Pure black background with cinematic effects
+   ===================================================== */
+
+/* ===================
+   PURE BLACK BACKGROUND
+   =================== */
+
+[data-theme="dark"] {
+  --bg-gradient: #000000;
+  --bg-gradient-dark: #000000;
+  --text-color: #ffffff;
+  --text-dark: #ffffff;
+
+  /* Enhanced glass for pure black */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-bg-dark: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+
+  /* Luma-style shadows with colored glow */
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --glass-shadow-dark: 0 8px 32px rgba(0, 0, 0, 0.8);
+
+  /* Accent glow colors */
+  --glow-primary: rgba(99, 102, 241, 0.5);
+  --glow-secondary: rgba(139, 92, 246, 0.5);
+  --glow-accent: rgba(236, 72, 153, 0.5);
+  --glow-cyan: rgba(34, 211, 238, 0.5);
+  --glow-green: rgba(34, 197, 94, 0.5);
+}
+
+/* Pure black body */
+[data-theme="dark"] body {
+  background: #000000 !important;
+  background-attachment: fixed;
+}
+
+/* ===================
+   LUMA GLOW EFFECTS
+   =================== */
+
+.luma-glow {
+  position: relative;
+}
+
+.luma-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.3),
+    rgba(139, 92, 246, 0.2),
+    rgba(236, 72, 153, 0.3)
+  );
+  border-radius: inherit;
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.luma-glow:hover::before {
+  opacity: 1;
+}
+
+/* Animated gradient border */
+.luma-border {
+  position: relative;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid transparent;
+}
+
+.luma-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.5),
+    rgba(139, 92, 246, 0.3),
+    rgba(236, 72, 153, 0.5),
+    rgba(34, 211, 238, 0.3)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===================
+   LUMA CARD STYLES
+   =================== */
+
+[data-theme="dark"] .glass-card,
+[data-theme="dark"] .card-premium {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+[data-theme="dark"] .glass-card:hover,
+[data-theme="dark"] .card-premium:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(99, 102, 241, 0.1);
+}
+
+/* ===================
+   LUMA TEXT GLOW
+   =================== */
+
+.luma-text {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #a5b4fc 50%,
+    #ffffff 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.luma-text-glow {
+  text-shadow:
+    0 0 20px rgba(99, 102, 241, 0.5),
+    0 0 40px rgba(139, 92, 246, 0.3),
+    0 0 60px rgba(236, 72, 153, 0.2);
+}
+
+/* ===================
+   LUMA BUTTONS
+   =================== */
+
+.luma-btn {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.luma-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(139, 92, 246, 0.4));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.luma-btn:hover::before {
+  opacity: 1;
+}
+
+.luma-btn:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  box-shadow:
+    0 0 30px rgba(99, 102, 241, 0.4),
+    0 0 60px rgba(139, 92, 246, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===================
+   LUMA ANIMATIONS
+   =================== */
+
+@keyframes luma-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes luma-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(-1deg);
+  }
+}
+
+@keyframes luma-glow-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(99, 102, 241, 0.3),
+      0 0 40px rgba(139, 92, 246, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(99, 102, 241, 0.5),
+      0 0 80px rgba(139, 92, 246, 0.3);
+  }
+}
+
+@keyframes luma-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.luma-animate-pulse {
+  animation: luma-pulse 3s ease-in-out infinite;
+}
+
+.luma-animate-float {
+  animation: luma-float 6s ease-in-out infinite;
+}
+
+.luma-animate-glow {
+  animation: luma-glow-pulse 4s ease-in-out infinite;
+}
+
+/* ===================
+   LUMA GRADIENT BACKGROUNDS
+   =================== */
+
+.luma-gradient-bg {
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.1) 0%,
+    rgba(139, 92, 246, 0.05) 50%,
+    rgba(236, 72, 153, 0.1) 100%
+  );
+}
+
+.luma-gradient-border {
+  background: linear-gradient(#000, #000) padding-box,
+              linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899) border-box;
+  border: 1px solid transparent;
+}
+
+/* ===================
+   LUMA AMBIENT ORBS
+   =================== */
+
+.luma-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+.luma-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.4), transparent 70%);
+  top: 10%;
+  left: 10%;
+  animation: luma-float 20s ease-in-out infinite;
+}
+
+.luma-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 70%);
+  bottom: 20%;
+  right: 15%;
+  animation: luma-float 25s ease-in-out infinite reverse;
+}
+
+.luma-orb-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.25), transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: luma-pulse 15s ease-in-out infinite;
+}
+
+/* ===================
+   LUMA INPUT STYLES
+   =================== */
+
+[data-theme="dark"] input,
+[data-theme="dark"] .input-premium {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: white;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] .input-premium:focus {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(99, 102, 241, 0.5) !important;
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.1),
+    0 0 20px rgba(99, 102, 241, 0.2);
+  outline: none;
+}
+
+[data-theme="dark"] input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ===================
+   LUMA BADGE STYLES
+   =================== */
+
+[data-theme="dark"] .badge-pulse {
+  box-shadow: 0 0 15px currentColor;
+}
+
+/* ===================
+   LUMA SCROLLBAR
+   =================== */
+
+[data-theme="dark"]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+[data-theme="dark"]::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===================
+   LUMA TYPOGRAPHY
+   =================== */
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4 {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="dark"] .text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #a5b4fc 25%,
+    #ffffff 50%,
+    #c4b5fd 75%,
+    #ffffff 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: luma-gradient-shift 4s linear infinite;
+}
+
+/* ===================
+   DARK MODE OVERRIDES
+   =================== */
+
+[data-theme="dark"] .glass-morph-premium {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-theme="dark"] .glass-morph-premium:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* WhatsApp button glow */
+[data-theme="dark"] [class*="whatsapp"] {
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+}
+
+[data-theme="dark"] [class*="whatsapp"]:hover {
+  box-shadow: 0 0 30px rgba(37, 211, 102, 0.5);
+}
+
+/* Status indicators */
+[data-theme="dark"] .badge-pulse {
+  animation: luma-glow-pulse 2s ease-in-out infinite;
+}

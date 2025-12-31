@@ -13,6 +13,7 @@ const DashboardHeader = () => {
                 variant="default"
                 blur="lg"
                 padding="md"
+                className="glass-morph-premium animate-fade-in-scale luma-border"
                 style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -23,21 +24,23 @@ const DashboardHeader = () => {
             >
                 {/* Brand */}
                 <div className="flex" style={{ alignItems: 'center', gap: 'var(--space-md)' }}>
-                    <div style={{
-                        width: '32px',
-                        height: '32px',
-                        background: 'var(--secondary-accent)',
+                    <div className="icon-hover-rotate" style={{
+                        width: '36px',
+                        height: '36px',
+                        background: 'linear-gradient(135deg, var(--secondary-accent), #667eea)',
                         color: 'white',
-                        borderRadius: 'var(--radius-sm)',
+                        borderRadius: 'var(--radius-md)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontWeight: 'var(--font-bold)',
-                        fontSize: 'var(--text-xl)'
+                        fontSize: 'var(--text-xl)',
+                        boxShadow: '0 4px 15px rgba(58, 123, 213, 0.4)',
+                        cursor: 'pointer'
                     }}>
                         🛠️
                     </div>
-                    <h2 className="text-responsive-md" style={{ fontWeight: 'var(--font-extrabold)' }}>
+                    <h2 className="text-responsive-md text-shimmer" style={{ fontWeight: 'var(--font-extrabold)' }}>
                         <span className="hide-mobile">{t.brand}</span>
                         <span className="show-mobile">SGS</span>
                     </h2>
@@ -45,21 +48,34 @@ const DashboardHeader = () => {
 
                 {/* Search Bar - Desktop */}
                 <div className="hide-mobile-flex" style={{ flex: 1, maxWidth: '500px', margin: '0 var(--space-xl)' }}>
-                    <input
-                        type="text"
-                        placeholder={t.searchPlaceholder}
-                        style={{
-                            width: '100%',
-                            padding: 'var(--space-sm) var(--space-md)',
-                            borderRadius: 'var(--radius-full)',
-                            border: '1px solid var(--glass-border)',
-                            background: 'var(--glass-bg)',
-                            color: 'var(--text-color)',
-                            outline: 'none',
-                            fontSize: 'var(--text-sm)',
-                            transition: 'var(--transition-base)'
-                        }}
-                    />
+                    <div style={{ position: 'relative', width: '100%' }}>
+                        <span style={{
+                            position: 'absolute',
+                            left: '16px',
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            opacity: 0.5,
+                            fontSize: 'var(--text-sm)'
+                        }}>🔍</span>
+                        <input
+                            type="text"
+                            placeholder={t.searchPlaceholder}
+                            className="input-premium"
+                            style={{
+                                width: '100%',
+                                padding: 'var(--space-sm) var(--space-md)',
+                                paddingLeft: '40px',
+                                borderRadius: 'var(--radius-full)',
+                                border: '1px solid var(--glass-border)',
+                                background: 'var(--glass-bg)',
+                                color: 'var(--text-color)',
+                                outline: 'none',
+                                fontSize: 'var(--text-sm)',
+                                transition: 'all 0.3s ease',
+                                boxShadow: '0 2px 8px rgba(0,0,0,0.05)'
+                            }}
+                        />
+                    </div>
                 </div>
 
                 {/* Desktop Controls */}
@@ -94,35 +110,44 @@ const DashboardHeader = () => {
                     <ThemeToggle />
 
                     {/* Notification */}
-                    <div style={{
+                    <div className="icon-hover-shake" style={{
                         fontSize: 'var(--text-xl)',
                         cursor: 'pointer',
-                        position: 'relative'
+                        position: 'relative',
+                        padding: '8px',
+                        borderRadius: 'var(--radius-full)',
+                        background: 'rgba(255,255,255,0.05)',
+                        transition: 'all 0.3s ease'
                     }}>
                         🔔
-                        <span style={{
+                        <span className="notification-badge" style={{
                             position: 'absolute',
-                            top: '-2px',
-                            right: '-2px',
-                            width: '8px',
-                            height: '8px',
-                            background: '#ef4444',
-                            borderRadius: 'var(--radius-full)'
+                            top: '4px',
+                            right: '4px',
+                            width: '10px',
+                            height: '10px',
+                            background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                            borderRadius: 'var(--radius-full)',
+                            boxShadow: '0 2px 8px rgba(239, 68, 68, 0.5)'
                         }} />
                     </div>
 
                     {/* Avatar */}
-                    <div style={{
-                        width: '36px',
-                        height: '36px',
-                        background: 'var(--secondary-accent)',
+                    <div className="hover-scale" style={{
+                        width: '40px',
+                        height: '40px',
+                        background: 'linear-gradient(135deg, var(--secondary-accent), #667eea)',
                         color: 'white',
                         borderRadius: 'var(--radius-full)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontWeight: 'var(--font-bold)',
-                        fontSize: 'var(--text-sm)'
+                        fontSize: 'var(--text-sm)',
+                        cursor: 'pointer',
+                        boxShadow: '0 4px 15px rgba(58, 123, 213, 0.3)',
+                        border: '2px solid rgba(255,255,255,0.2)',
+                        transition: 'all 0.3s ease'
                     }}>
                         SG
                     </div>

@@ -5,6 +5,9 @@ import ShopPage from './pages/ShopPage';
 import PortalsPage from './pages/PortalsPage';
 import WhatsAppChatbot from './components/WhatsAppChatbot';
 import ParallaxBackground from './components/ParallaxBackground';
+import ScrollProgressBar from './components/ScrollProgressBar';
+import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 // Create Language Context
 export const LanguageContext = createContext();
@@ -191,30 +194,38 @@ function App() {
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t }}>
-      <BrowserRouter>
-        <div className="app-container has-parallax-bg">
-          {/* Enhanced Aurora Background - auto-detects theme */}
-          <ParallaxBackground
-            intensity={0.9}
-            speed={0.8}
-            enableMouseTrack
-            enableBreathing
-          />
+      <TooltipProvider>
+        <BrowserRouter>
+          <div className="app-container has-parallax-bg">
+            {/* Premium scroll progress indicator */}
+            <ScrollProgressBar />
 
-          {/* Main Content */}
-          <div className="container">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/shop/:category" element={<ShopPage />} />
-              <Route path="/shop/:category/:subcategory" element={<ShopPage />} />
-              <Route path="/portals/scholarships" element={<PortalsPage type="scholarships" />} />
-              <Route path="/portals/jobs" element={<PortalsPage type="jobs" />} />
-            </Routes>
+            {/* Enhanced Aurora Background - auto-detects theme */}
+            <ParallaxBackground
+              intensity={0.9}
+              speed={0.8}
+              enableMouseTrack
+              enableBreathing
+            />
+
+            {/* Main Content */}
+            <div className="container">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/shop/:category" element={<ShopPage />} />
+                <Route path="/shop/:category/:subcategory" element={<ShopPage />} />
+                <Route path="/portals/scholarships" element={<PortalsPage type="scholarships" />} />
+                <Route path="/portals/jobs" element={<PortalsPage type="jobs" />} />
+              </Routes>
+            </div>
+
+            <WhatsAppChatbot />
+
+            {/* Toast notifications */}
+            <Toaster position="top-right" richColors />
           </div>
-
-          <WhatsAppChatbot />
-        </div>
-      </BrowserRouter>
+        </BrowserRouter>
+      </TooltipProvider>
     </LanguageContext.Provider>
   );
 }
