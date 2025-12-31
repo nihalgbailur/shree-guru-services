@@ -1,0 +1,448 @@
+/* =====================================================
+   ENHANCED AURORA BACKGROUND
+   Organic, theme-aware parallax effects
+   ===================================================== */
+
+/* ===================
+   BASE CONTAINER
+   =================== */
+
+.aurora-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: var(--z-behind, -1);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* ===================
+   BASE GRADIENT LAYER
+   =================== */
+
+.aurora-base-gradient {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  transition: background 0.8s ease;
+}
+
+.aurora-background--light .aurora-base-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 210, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(255, 154, 158, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(147, 112, 219, 0.05) 0%, transparent 50%);
+}
+
+.aurora-background--dark .aurora-base-gradient {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 180, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%);
+}
+
+/* ===================
+   AURORA BLOBS
+   =================== */
+
+.aurora-blobs-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.aurora-blob {
+  position: absolute;
+  width: var(--blob-size);
+  height: var(--blob-size);
+  left: var(--blob-x);
+  top: var(--blob-y);
+  border-radius: 50%;
+  filter: blur(var(--blob-blur));
+  will-change: transform;
+  transition: opacity 0.8s ease;
+
+  /* Layered radial gradient for depth */
+  background:
+    radial-gradient(circle at 30% 30%, var(--blob-color-inner) 0%, transparent 40%),
+    radial-gradient(circle at 70% 70%, var(--blob-color) 0%, transparent 60%),
+    radial-gradient(circle at center, var(--blob-color) 0%, transparent 70%);
+}
+
+/* ===================
+   ORGANIC DRIFT ANIMATIONS
+   Each blob has unique movement pattern
+   =================== */
+
+.aurora-drift-1 {
+  animation: drift1 var(--animation-speed) ease-in-out infinite;
+}
+
+.aurora-drift-2 {
+  animation: drift2 var(--animation-speed) ease-in-out infinite;
+}
+
+.aurora-drift-3 {
+  animation: drift3 var(--animation-speed) ease-in-out infinite;
+}
+
+.aurora-drift-4 {
+  animation: drift4 var(--animation-speed) ease-in-out infinite;
+}
+
+.aurora-drift-5 {
+  animation: drift5 var(--animation-speed) ease-in-out infinite;
+}
+
+/* Organic figure-8 and lemniscate patterns */
+@keyframes drift1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(40px, -30px, 0) scale(1.05) rotate(5deg);
+  }
+  40% {
+    transform: translate3d(-20px, 20px, 0) scale(0.95) rotate(-3deg);
+  }
+  60% {
+    transform: translate3d(30px, 40px, 0) scale(1.02) rotate(2deg);
+  }
+  80% {
+    transform: translate3d(-40px, -10px, 0) scale(0.98) rotate(-4deg);
+  }
+}
+
+@keyframes drift2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-50px, 30px, 0) scale(1.03) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(20px, -40px, 0) scale(0.97) rotate(3deg);
+  }
+  75% {
+    transform: translate3d(40px, 20px, 0) scale(1.05) rotate(-2deg);
+  }
+}
+
+@keyframes drift3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(30px, 50px, 0) scale(0.95) rotate(6deg);
+  }
+  66% {
+    transform: translate3d(-40px, -30px, 0) scale(1.08) rotate(-5deg);
+  }
+}
+
+@keyframes drift4 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  20% {
+    transform: translate3d(-30px, -40px, 0) scale(1.04) rotate(-3deg);
+  }
+  45% {
+    transform: translate3d(50px, 10px, 0) scale(0.96) rotate(4deg);
+  }
+  70% {
+    transform: translate3d(-10px, 50px, 0) scale(1.02) rotate(-2deg);
+  }
+}
+
+@keyframes drift5 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(20px, -50px, 0) scale(1.06) rotate(3deg);
+  }
+  60% {
+    transform: translate3d(-30px, 30px, 0) scale(0.94) rotate(-4deg);
+  }
+}
+
+/* ===================
+   FLOWING LINES
+   =================== */
+
+.aurora-flow-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  overflow: hidden;
+}
+
+.aurora-flow-svg {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  left: -50%;
+}
+
+.aurora-flow-path {
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.aurora-flow-path-1 {
+  animation: flowWave1 20s ease-in-out infinite;
+}
+
+.aurora-flow-path-2 {
+  animation: flowWave2 25s ease-in-out infinite reverse;
+}
+
+@keyframes flowWave1 {
+  0%, 100% {
+    d: path("M0,50 Q25,30 50,50 T100,50");
+    transform: translateX(0);
+  }
+  50% {
+    d: path("M0,50 Q25,70 50,50 T100,50");
+    transform: translateX(10%);
+  }
+}
+
+@keyframes flowWave2 {
+  0%, 100% {
+    d: path("M0,60 Q30,40 60,60 T100,55");
+    transform: translateX(0);
+  }
+  50% {
+    d: path("M0,55 Q30,75 60,55 T100,60");
+    transform: translateX(-10%);
+  }
+}
+
+/* ===================
+   PARTICLE FIELD
+   =================== */
+
+.aurora-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.aurora-particle {
+  position: absolute;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  left: var(--particle-x);
+  top: var(--particle-y);
+  background: currentColor;
+  border-radius: 50%;
+  opacity: var(--particle-opacity);
+  animation: particleFloat var(--particle-duration) ease-in-out infinite;
+  animation-delay: var(--particle-delay);
+}
+
+.aurora-background--light .aurora-particle {
+  color: rgba(58, 123, 213, 0.6);
+}
+
+.aurora-background--dark .aurora-particle {
+  color: rgba(147, 197, 253, 0.8);
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: var(--particle-opacity);
+  }
+  25% {
+    transform: translate3d(20px, -30px, 0) scale(1.2);
+    opacity: calc(var(--particle-opacity) * 1.5);
+  }
+  50% {
+    transform: translate3d(-10px, -60px, 0) scale(0.8);
+    opacity: var(--particle-opacity);
+  }
+  75% {
+    transform: translate3d(-20px, -30px, 0) scale(1.1);
+    opacity: calc(var(--particle-opacity) * 0.8);
+  }
+}
+
+/* ===================
+   NOISE TEXTURE
+   =================== */
+
+.aurora-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  mix-blend-mode: overlay;
+}
+
+.aurora-background--dark .aurora-noise {
+  opacity: 0.04;
+}
+
+/* ===================
+   VIGNETTE EFFECT
+   =================== */
+
+.aurora-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 80% at center,
+    transparent 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.03) 100%
+  );
+}
+
+.aurora-background--dark .aurora-vignette {
+  background: radial-gradient(
+    ellipse 80% 80% at center,
+    transparent 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+/* ===================
+   EDGE FADES
+   =================== */
+
+.aurora-edge-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+}
+
+.aurora-edge-fade--top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    var(--bg-gradient-start, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.aurora-edge-fade--bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    var(--bg-gradient-end, transparent) 0%,
+    transparent 100%
+  );
+}
+
+.aurora-background--light .aurora-edge-fade--top {
+  background: linear-gradient(
+    to bottom,
+    rgba(253, 251, 251, 0.8) 0%,
+    transparent 100%
+  );
+}
+
+.aurora-background--light .aurora-edge-fade--bottom {
+  background: linear-gradient(
+    to top,
+    rgba(235, 237, 238, 0.6) 0%,
+    transparent 100%
+  );
+}
+
+.aurora-background--dark .aurora-edge-fade--top {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 32, 39, 0.9) 0%,
+    transparent 100%
+  );
+}
+
+.aurora-background--dark .aurora-edge-fade--bottom {
+  background: linear-gradient(
+    to top,
+    rgba(44, 83, 100, 0.7) 0%,
+    transparent 100%
+  );
+}
+
+/* ===================
+   MOBILE OPTIMIZATIONS
+   =================== */
+
+@media (max-width: 768px) {
+  .aurora-blob {
+    /* Reduce blur for performance */
+    filter: blur(calc(var(--blob-blur) * 0.6));
+    /* Disable animations */
+    animation: none !important;
+  }
+
+  .aurora-blob:nth-child(n+4) {
+    /* Hide extra blobs on mobile */
+    display: none;
+  }
+
+  .aurora-flow-lines {
+    display: none;
+  }
+
+  .aurora-particles {
+    display: none;
+  }
+
+  .aurora-noise {
+    opacity: 0.015;
+  }
+}
+
+/* ===================
+   REDUCED MOTION
+   =================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .aurora-flow-path,
+  .aurora-particle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===================
+   HIGH CONTRAST MODE
+   =================== */
+
+@media (prefers-contrast: high) {
+  .aurora-background {
+    opacity: 0.5;
+  }
+
+  .aurora-blob {
+    filter: blur(calc(var(--blob-blur) * 1.5));
+    opacity: 0.3;
+  }
+}
+
+/* ===================
+   PRINT STYLES
+   =================== */
+
+@media print {
+  .aurora-background {
+    display: none;
+  }
+}

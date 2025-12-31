@@ -1,0 +1,161 @@
+/* =====================================================
+   DESIGN TOKENS
+   Spacing, Typography, Glassmorphism Variants
+   ===================================================== */
+
+:root {
+  /* ===================
+     BREAKPOINTS
+     =================== */
+  --breakpoint-mobile: 320px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1440px;
+
+  /* ===================
+     SPACING SCALE (8px base)
+     =================== */
+  --space-2xs: 0.125rem;  /* 2px */
+  --space-xs: 0.25rem;    /* 4px */
+  --space-sm: 0.5rem;     /* 8px */
+  --space-md: 1rem;       /* 16px */
+  --space-lg: 1.5rem;     /* 24px */
+  --space-xl: 2rem;       /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+  --space-3xl: 4rem;      /* 64px */
+  --space-4xl: 6rem;      /* 96px */
+
+  /* ===================
+     TYPOGRAPHY SCALE
+     =================== */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.25rem;    /* 36px */
+  --text-5xl: 3rem;       /* 48px */
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  /* ===================
+     GLASSMORPHISM TOKENS
+     =================== */
+
+  /* Blur Levels */
+  --glass-blur-xs: blur(2px);
+  --glass-blur-sm: blur(4px);
+  --glass-blur-md: blur(8px);
+  --glass-blur-lg: blur(16px);
+  --glass-blur-xl: blur(24px);
+  --glass-blur-2xl: blur(40px);
+
+  /* Light Theme Glass Backgrounds */
+  --glass-subtle-bg-light: rgba(255, 255, 255, 0.08);
+  --glass-default-bg-light: rgba(255, 255, 255, 0.18);
+  --glass-strong-bg-light: rgba(255, 255, 255, 0.35);
+  --glass-intense-bg-light: rgba(255, 255, 255, 0.55);
+
+  /* Dark Theme Glass Backgrounds */
+  --glass-subtle-bg-dark: rgba(255, 255, 255, 0.02);
+  --glass-default-bg-dark: rgba(255, 255, 255, 0.05);
+  --glass-strong-bg-dark: rgba(255, 255, 255, 0.1);
+  --glass-intense-bg-dark: rgba(255, 255, 255, 0.18);
+
+  /* Glass Borders */
+  --glass-border-subtle: rgba(255, 255, 255, 0.08);
+  --glass-border-default: rgba(255, 255, 255, 0.15);
+  --glass-border-strong: rgba(255, 255, 255, 0.25);
+  --glass-border-accent: rgba(255, 255, 255, 0.4);
+
+  /* Glass Shadows */
+  --glass-shadow-sm: 0 2px 8px rgba(31, 38, 135, 0.08);
+  --glass-shadow-md: 0 8px 32px rgba(31, 38, 135, 0.15);
+  --glass-shadow-lg: 0 16px 48px rgba(31, 38, 135, 0.2);
+  --glass-shadow-xl: 0 24px 64px rgba(31, 38, 135, 0.25);
+  --glass-shadow-glow: 0 0 40px rgba(0, 210, 255, 0.15);
+
+  /* ===================
+     BORDER RADIUS
+     =================== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --radius-full: 9999px;
+
+  /* ===================
+     TRANSITIONS
+     =================== */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* ===================
+     Z-INDEX SCALE
+     =================== */
+  --z-behind: -1;
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-max: 9999;
+
+  /* ===================
+     PARALLAX
+     =================== */
+  --parallax-slow: 0.2;
+  --parallax-medium: 0.5;
+  --parallax-fast: 0.8;
+}
+
+/* ===================
+   THEME-SPECIFIC GLASS TOKENS
+   =================== */
+
+/* Light Theme (default) */
+:root,
+[data-theme="light"] {
+  --glass-subtle: var(--glass-subtle-bg-light);
+  --glass-default: var(--glass-default-bg-light);
+  --glass-strong: var(--glass-strong-bg-light);
+  --glass-intense: var(--glass-intense-bg-light);
+
+  --glass-text-primary: rgba(45, 52, 54, 0.95);
+  --glass-text-secondary: rgba(45, 52, 54, 0.7);
+  --glass-text-muted: rgba(45, 52, 54, 0.5);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --glass-subtle: var(--glass-subtle-bg-dark);
+  --glass-default: var(--glass-default-bg-dark);
+  --glass-strong: var(--glass-strong-bg-dark);
+  --glass-intense: var(--glass-intense-bg-dark);
+
+  --glass-text-primary: rgba(240, 240, 240, 0.95);
+  --glass-text-secondary: rgba(240, 240, 240, 0.7);
+  --glass-text-muted: rgba(240, 240, 240, 0.5);
+
+  /* Adjusted shadows for dark mode */
+  --glass-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --glass-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+  --glass-shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
