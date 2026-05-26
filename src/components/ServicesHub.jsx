@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useLanguage } from '../App';
+import { useLanguage } from '../context/language';
 import GlassCard from './GlassCard';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

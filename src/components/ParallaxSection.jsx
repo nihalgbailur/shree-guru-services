@@ -98,7 +98,7 @@ const ParallaxSection = ({
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    handleScroll(); // Initial position
+    rafRef.current = requestAnimationFrame(handleScroll);
 
     return () => {
       window.removeEventListener('scroll', onScroll);

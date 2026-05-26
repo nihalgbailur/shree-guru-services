@@ -201,6 +201,19 @@ const ParallaxBackground = ({
 
   // Generate blobs based on theme
   const blobs = useMemo(() => generateBlobs(theme), [theme]);
+  const particleStyles = useMemo(() => (
+    Array.from({ length: 20 }, (_, i) => {
+      const seed = (i + 1) * 17;
+      return {
+        '--particle-x': `${(seed * 13) % 100}%`,
+        '--particle-y': `${(seed * 29) % 100}%`,
+        '--particle-delay': `${(seed % 10)}s`,
+        '--particle-duration': `${15 + (seed % 20)}s`,
+        '--particle-size': `${2 + (seed % 3)}px`,
+        '--particle-opacity': 0.1 + ((seed % 20) / 100),
+      };
+    })
+  ), []);
 
   const isActive = !disableOnMobile || !isMobile;
 
@@ -277,18 +290,11 @@ const ParallaxBackground = ({
 
       {/* Subtle particle field */}
       <div className="aurora-particles">
-        {[...Array(20)].map((_, i) => (
+        {particleStyles.map((style, i) => (
           <div
             key={i}
             className="aurora-particle"
-            style={{
-              '--particle-x': `${Math.random() * 100}%`,
-              '--particle-y': `${Math.random() * 100}%`,
-              '--particle-delay': `${Math.random() * 10}s`,
-              '--particle-duration': `${15 + Math.random() * 20}s`,
-              '--particle-size': `${2 + Math.random() * 3}px`,
-              '--particle-opacity': 0.1 + Math.random() * 0.2,
-            }}
+            style={style}
           />
         ))}
       </div>

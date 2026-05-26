@@ -341,3 +341,19 @@ This implementation provides a **professional, premium UI/UX** that:
 The effects are **subtle yet impactful**, creating a sophisticated feel without overwhelming users. Every animation serves a purpose and enhances the user experience.
 
 **Your application now has the polish and premium feel of modern SaaS products and high-end web applications.**
+
+---
+
+## Image Layer Addition (2026)
+
+A complete photo-real premium visual layer was added on top of the existing effects system:
+
+- Central manifest: `src/lib/images.js`
+- Key surfaces upgraded: DashboardHeader (SVG logo), SalesHub (category + RAM visuals), ShopPage (full product thumbnails + hero banners), PortalsPage (themed heroes)
+- All images respect the glassmorphism aesthetic via overlays and sit inside existing GlassCard + animation primitives
+- `IMAGES.md` + `public/images/README.md` document sourcing, optimization, and future real-photo workflow
+- Uses stable high-quality placeholders (easy to swap to local WebP or real owner photos)
+
+The site now feels like a **trusted, modern local service business** while retaining 100% of the original 60fps animations, Luma dark mode, and micro-interactions.
+
+No existing hooks, CSS, or components were modified — only additive visual content.

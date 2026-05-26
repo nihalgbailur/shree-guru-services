@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useLanguage } from '../App';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { useLanguage } from '../context/language';
 import { useNavigate } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import GlassCard from './GlassCard';
@@ -43,28 +43,20 @@ const DashboardHeader = () => {
     const { lang, setLang, t } = useLanguage();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
-    const [searchResults, setSearchResults] = useState([]);
     const [showResults, setShowResults] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState(-1);
     const searchRef = useRef(null);
     const navigate = useNavigate();
 
     // Filter search results
-    useEffect(() => {
-        if (searchQuery.trim().length > 0) {
-            const query = searchQuery.toLowerCase();
-            const filtered = searchData.filter(item =>
+    const searchResults = useMemo(() => {
+        if (!searchQuery.trim()) return [];
+        const query = searchQuery.toLowerCase();
+        return searchData.filter(item =>
                 item.name.toLowerCase().includes(query) ||
                 item.category.toLowerCase().includes(query) ||
                 item.desc.toLowerCase().includes(query)
-            ).slice(0, 8); // Limit to 8 results
-            setSearchResults(filtered);
-            setShowResults(true);
-            setSelectedIndex(-1);
-        } else {
-            setSearchResults([]);
-            setShowResults(false);
-        }
+        ).slice(0, 8);
     }, [searchQuery]);
 
     // Close dropdown on click outside
@@ -135,23 +127,39 @@ const DashboardHeader = () => {
                     position: 'relative'
                 }}
             >
-                {/* Brand */}
+                {/* Brand - Premium SVG Logo */}
                 <div className="flex" style={{ alignItems: 'center', gap: 'var(--space-md)' }}>
-                    <div className="icon-hover-rotate" style={{
-                        width: '36px',
-                        height: '36px',
-                        background: 'linear-gradient(135deg, var(--secondary-accent), #667eea)',
-                        color: 'white',
-                        borderRadius: 'var(--radius-md)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontWeight: 'var(--font-bold)',
-                        fontSize: 'var(--text-xl)',
-                        boxShadow: '0 4px 15px rgba(58, 123, 213, 0.4)',
-                        cursor: 'pointer'
-                    }}>
-                        🛠️
+                    <div 
+                        className="icon-hover-rotate"
+                        style={{
+                            width: '38px',
+                            height: '38px',
+                            cursor: 'pointer',
+                            filter: 'drop-shadow(0 4px 12px rgba(58, 123, 213, 0.35))'
+                        }}
+                        onClick={() => window.location.href = '/'}
+                        aria-label="Shri Guru Services Home"
+                    >
+                        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stopColor="#3A7BD5" />
+                                    <stop offset="100%" stopColor="#667eea" />
+                                </linearGradient>
+                                <linearGradient id="logoAccent" x1="20%" y1="20%" x2="80%" y2="80%">
+                                    <stop offset="0%" stopColor="#8b5cf6" />
+                                    <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                            </defs>
+                            {/* Outer ring */}
+                            <circle cx="19" cy="19" r="17" stroke="url(#logoGrad)" strokeWidth="2.5" opacity="0.9"/>
+                            {/* Inner hexagon / tech symbol */}
+                            <path d="M19 8 L28 13.5 L28 24.5 L19 30 L10 24.5 L10 13.5 Z" fill="url(#logoGrad)" fillOpacity="0.15" stroke="url(#logoGrad)" strokeWidth="1.5"/>
+                            {/* Center monogram */}
+                            <text x="19" y="23.5" textAnchor="middle" fill="white" fontSize="13" fontWeight="700" fontFamily="Inter, system-ui, sans-serif">SG</text>
+                            {/* Subtle accent dot */}
+                            <circle cx="27" cy="11" r="3.5" fill="url(#logoAccent)" />
+                        </svg>
                     </div>
                     <h2 className="text-responsive-md text-shimmer" style={{ fontWeight: 'var(--font-extrabold)' }}>
                         <span className="hide-mobile">{t.brand}</span>
@@ -175,7 +183,11 @@ const DashboardHeader = () => {
                             type="text"
                             placeholder={t.searchPlaceholder}
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                setShowResults(Boolean(e.target.value.trim()));
+                                setSelectedIndex(-1);
+                            }}
                             onFocus={() => searchQuery && setShowResults(true)}
                             onKeyDown={handleKeyDown}
                             className="input-premium"
@@ -457,7 +469,10 @@ const DashboardHeader = () => {
                             type="text"
                             placeholder={t.searchPlaceholder}
                             value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
+                            onChange={(e) => {
+                                setSearchQuery(e.target.value);
+                                setSelectedIndex(-1);
+                            }}
                             style={{
                                 width: '100%',
                                 padding: 'var(--space-sm) var(--space-md)',

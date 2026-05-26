@@ -14,23 +14,10 @@ const PremiumButton = ({
   className = '',
   ...props
 }) => {
-  const magneticRef = magnetic ? useMagneticEffect(0.3) : null;
-  const rippleRef = ripple ? useRipple() : null;
+  const magneticRef = useMagneticEffect(0.3);
+  const rippleRef = useRipple();
 
-  // Combine refs
-  const combinedRef = (el) => {
-    if (magneticRef && typeof magneticRef === 'function') {
-      magneticRef(el);
-    } else if (magneticRef && magneticRef.current !== undefined) {
-      magneticRef.current = el;
-    }
-
-    if (rippleRef && typeof rippleRef === 'function') {
-      rippleRef(el);
-    } else if (rippleRef && rippleRef.current !== undefined) {
-      rippleRef.current = el;
-    }
-  };
+  const activeRef = magnetic ? magneticRef : ripple ? rippleRef : null;
 
   const premiumClasses = `
     btn-premium
@@ -43,7 +30,7 @@ const PremiumButton = ({
 
   return (
     <Button
-      ref={magnetic || ripple ? combinedRef : null}
+      ref={activeRef}
       variant={variant}
       className={premiumClasses}
       {...props}

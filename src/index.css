@@ -10,6 +10,7 @@
 @import './styles/premium-animations.css';
 @import './styles/premium-effects.css';
 @import './styles/luma-theme.css';
+@import './styles/premium-showroom.css';
 
 /* Tailwind CSS */
 @tailwind base;

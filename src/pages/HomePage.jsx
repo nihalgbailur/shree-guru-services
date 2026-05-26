@@ -1,6 +1,7 @@
 import React from 'react';
-import { useLanguage } from '../App';
+import { useLanguage } from '../context/language';
 import DashboardHeader from '../components/DashboardHeader';
+import PremiumShowroomHero from '../components/PremiumShowroomHero';
 import SalesHub from '../components/SalesHub';
 import ServicesHub from '../components/ServicesHub';
 import InfoGrid from '../components/InfoGrid';
@@ -10,23 +11,34 @@ const HomePage = () => {
     const { t } = useLanguage();
 
     return (
-        <>
+        <main className="showroom-page">
             <DashboardHeader />
+            <PremiumShowroomHero />
 
-            {/* Top Split Layout: Sales vs Services */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 0.8fr)', gap: '1.5rem' }}>
+            <section className="showroom-section" aria-label="Featured inventory">
+                <div className="showroom-section__header">
+                    <div>
+                        <div className="showroom-eyebrow">Featured inventory</div>
+                        <h2 className="showroom-heading">Shop by category</h2>
+                    </div>
+                    <a className="showroom-link" href="/shop/all">{t.viewInventory}</a>
+                </div>
                 <SalesHub />
+            </section>
+
+            <section className="showroom-services-grid" aria-label="Services and portals">
                 <ServicesHub />
-            </div>
+                <InfoGrid />
+            </section>
 
-            {/* Bottom Widgets - Full Width 4-column Grid */}
-            <InfoGrid />
-
-            {/* Location Map - Full Width */}
-            <div style={{ marginTop: '1.5rem' }}>
+            <section className="showroom-section" aria-label="Location and trust">
+                <div>
+                    <div className="showroom-eyebrow">Visit us</div>
+                    <h2 className="showroom-heading">{t.visitUs || 'Visit Us'}</h2>
+                </div>
                 <LocationMap />
-            </div>
-        </>
+            </section>
+        </main>
     );
 };
 

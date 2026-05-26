@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../App';
-import GlassCard from '../components/GlassCard';
+import { ArrowLeft, ExternalLink, MessageCircle } from 'lucide-react';
+import { useLanguage } from '../context/language';
+import { images } from '../lib/images';
 
 const PortalsPage = ({ type }) => {
     const { t } = useLanguage();
@@ -10,8 +11,8 @@ const PortalsPage = ({ type }) => {
         scholarships: {
             title: t.scholarshipTitle,
             icon: '🎓',
-            banner: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
             description: t.scholarshipDesc,
+            image: images.portals.scholarships,
             items: [
                 { id: 1, name: 'SSP Karnataka', desc: 'State Scholarship Portal - Post Matric Scholarships', status: 'OPEN', statusColor: '#2ecc71', url: 'https://ssp.postmatric.karnataka.gov.in/' },
                 { id: 2, name: 'NSP India', desc: 'National Scholarship Portal - Central Government', status: 'OPEN', statusColor: '#2ecc71', url: 'https://scholarships.gov.in/' },
@@ -23,8 +24,8 @@ const PortalsPage = ({ type }) => {
         jobs: {
             title: t.jobTitle,
             icon: '💼',
-            banner: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
             description: t.jobDesc,
+            image: images.portals.jobs,
             items: [
                 { id: 1, name: 'KPSC', desc: 'Karnataka Public Service Commission', status: 'Active', statusColor: '#2ecc71', url: 'https://kpsc.kar.nic.in/' },
                 { id: 2, name: 'SSC', desc: 'Staff Selection Commission - Central Jobs', status: 'Active', statusColor: '#2ecc71', url: 'https://ssc.nic.in/' },
@@ -39,47 +40,51 @@ const PortalsPage = ({ type }) => {
     const portal = portals[type] || portals.scholarships;
 
     return (
-        <div style={{ minHeight: '100vh' }}>
-            {/* Header Banner */}
-            <div style={{ background: portal.banner, padding: '2rem', marginBottom: '2rem', borderRadius: '16px' }}>
-                <Link to="/" style={{ color: 'white', textDecoration: 'none', background: 'rgba(255,255,255,0.2)', padding: '8px 16px', borderRadius: '8px', fontSize: '0.9rem', display: 'inline-block', marginBottom: '1rem' }}>
-                    {t.home}
-                </Link>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <span style={{ fontSize: '3rem' }}>{portal.icon}</span>
-                    <div>
-                        <h1 style={{ margin: 0, color: 'white', fontSize: '2rem' }}>{portal.title}</h1>
-                        <p style={{ margin: '0.5rem 0 0 0', color: 'rgba(255,255,255,0.8)' }}>{portal.description}</p>
+        <main className="showroom-page">
+            <section className="showroom-banner">
+                <img src={portal.image} alt={portal.title} />
+                <div className="showroom-banner__content">
+                    <div className="showroom-back-row">
+                        <Link to="/" className="showroom-button"><ArrowLeft size={16} /> {t.home}</Link>
                     </div>
+                    <div>
+                        <div className="showroom-eyebrow">Assisted applications</div>
+                        <h1 className="showroom-hero__title" style={{ fontSize: 'clamp(2rem, 5vw, 4.3rem)' }}>
+                            {portal.title}
+                        </h1>
+                        <p className="showroom-copy">{portal.description}</p>
+                    </div>
+                    <a href="https://wa.me/918904157461?text=I%20need%20help%20with%20application" target="_blank" rel="noopener noreferrer" className="showroom-button showroom-button--whatsapp">
+                        <MessageCircle size={18} /> {t.getHelp}
+                    </a>
                 </div>
-            </div>
+            </section>
 
-            {/* Portal Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.5rem' }}>
+            <section className="showroom-product-grid">
                 {portal.items.map(item => (
-                    <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
-                        <GlassCard style={{ padding: '1.5rem', height: '100%', cursor: 'pointer' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', marginBottom: '1rem' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: item.statusColor }}></div>
-                                    <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{item.name}</h3>
-                                </div>
-                                <span style={{ fontSize: '0.7rem', background: item.statusColor === '#2ecc71' ? '#dcfce7' : '#fef3c7', color: item.statusColor === '#2ecc71' ? '#166534' : '#92400e', padding: '4px 10px', borderRadius: '50px', fontWeight: 'bold' }}>{item.status}</span>
+                    <a key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className="showroom-product-card" style={{ minHeight: '220px' }}>
+                        <div className="showroom-product-card__body">
+                            <div className="showroom-product-card__meta">
+                                <span style={{ color: item.statusColor }}>● {item.status}</span>
+                                <ExternalLink size={14} />
                             </div>
-                            <p style={{ fontSize: '0.9rem', opacity: 0.8, marginBottom: '1rem' }}>{item.desc}</p>
-                            <div style={{ color: '#3A7BD5', fontWeight: 'bold', fontSize: '0.9rem' }}>{t.visitPortal}</div>
-                        </GlassCard>
+                            <div className="showroom-product-card__title" style={{ fontSize: 'var(--text-xl)' }}>{item.name}</div>
+                            <p className="showroom-copy">{item.desc}</p>
+                            <div className="showroom-product-card__price" style={{ fontSize: 'var(--text-base)' }}>{t.visitPortal}</div>
+                        </div>
                     </a>
                 ))}
-            </div>
+            </section>
 
-            {/* Help Section */}
-            <div style={{ marginTop: '3rem', padding: '2rem', background: 'var(--glass-bg)', borderRadius: '16px', textAlign: 'center', border: '1px solid var(--glass-border)' }}>
-                <h3 style={{ margin: '0 0 0.5rem 0' }}>🤝 {t.needHelp}</h3>
-                <p style={{ opacity: 0.7, marginBottom: '1rem' }}>{t.helpDesc}</p>
-                <a href="https://wa.me/918904157461?text=I%20need%20help%20with%20application" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: '#25D366', color: 'white', padding: '12px 24px', borderRadius: '50px', textDecoration: 'none', fontWeight: 'bold' }}>{t.getHelp}</a>
-            </div>
-        </div>
+            <section className="showroom-calm-card" style={{ padding: 'var(--space-xl)', borderRadius: 'var(--radius-lg)', textAlign: 'center' }}>
+                <div className="showroom-eyebrow">{t.needHelp}</div>
+                <h2 className="showroom-heading" style={{ marginTop: 'var(--space-xs)' }}>{t.getHelp}</h2>
+                <p className="showroom-copy" style={{ margin: 'var(--space-sm) auto var(--space-lg)', maxWidth: '620px' }}>{t.helpDesc}</p>
+                <a href="https://wa.me/918904157461?text=I%20need%20help%20with%20application" target="_blank" rel="noopener noreferrer" className="showroom-button showroom-button--whatsapp">
+                    <MessageCircle size={18} /> {t.getHelp}
+                </a>
+            </section>
+        </main>
     );
 };
 

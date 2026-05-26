@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext } from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
@@ -8,11 +8,7 @@ import ParallaxBackground from './components/ParallaxBackground';
 import ScrollProgressBar from './components/ScrollProgressBar';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
-
-// Create Language Context
-export const LanguageContext = createContext();
-
-export const useLanguage = () => useContext(LanguageContext);
+import { LanguageContext } from './context/language';
 
 const translations = {
   en: {

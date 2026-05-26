@@ -14,6 +14,7 @@ dist-ssr
 .vite
 coverage
 .eslintcache
+.playwright-mcp
 .env
 .env.*
 !.env.example

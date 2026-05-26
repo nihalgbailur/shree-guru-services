@@ -1,6 +1,7 @@
 import React from 'react';
-import { useLanguage } from '../App';
+import { useLanguage } from '../context/language';
 import GlassCard from './GlassCard';
+import { images } from '../lib/images';
 
 const LocationMap = () => {
     const { t } = useLanguage();
@@ -16,13 +17,19 @@ const LocationMap = () => {
     };
 
     return (
-        <GlassCard style={{ overflow: 'hidden', padding: 0 }}>
+        <GlassCard className="showroom-calm-card" style={{ overflow: 'hidden', padding: 0 }}>
             {/* Map Container */}
-            <div style={{ position: 'relative', height: '180px', overflow: 'hidden' }}>
+            <div style={{ position: 'relative', height: '260px', overflow: 'hidden' }}>
+                <img
+                    src={images.location.interior}
+                    alt="Premium service counter"
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.72 }}
+                    loading="lazy"
+                />
                 <div style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)',
+                    background: 'linear-gradient(135deg, rgba(0,0,0,0.82), rgba(8,12,22,0.32) 45%, rgba(0,0,0,0.78))',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center'
@@ -58,8 +65,9 @@ const LocationMap = () => {
                         position: 'absolute',
                         bottom: '12px',
                         right: '12px',
-                        background: 'rgba(255,255,255,0.95)',
-                        color: '#1a1a2e',
+                        background: 'rgba(0,0,0,0.62)',
+                        color: 'white',
+                        border: '1px solid var(--showroom-border)',
                         padding: '8px 16px',
                         borderRadius: '50px',
                         textDecoration: 'none',
@@ -79,7 +87,7 @@ const LocationMap = () => {
             <div style={{ padding: '1.5rem' }}>
                 {/* Header */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-                    <div style={{ width: '32px', height: '32px', background: 'rgba(58, 123, 213, 0.1)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#3A7BD5' }}>📍</div>
+                    <div style={{ width: '32px', height: '32px', background: 'rgba(34, 211, 238, 0.12)', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--showroom-cyan)' }}>📍</div>
                     <h4 style={{ margin: 0, fontSize: '1.1rem' }}>{t.visitUs || 'Visit Us'}</h4>
                 </div>
 
@@ -111,7 +119,7 @@ const LocationMap = () => {
                         <span style={{ fontSize: '1.2rem' }}>📞</span>
                         <div>
                             <div style={{ fontSize: '0.7rem', opacity: 0.6 }}>{t.call || 'Call'}</div>
-                            <div style={{ fontSize: '0.85rem', fontWeight: '600', color: '#3A7BD5' }}>{locationInfo.phone}</div>
+                            <div style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--showroom-cyan)' }}>{locationInfo.phone}</div>
                         </div>
                     </a>
 
@@ -144,7 +152,7 @@ const LocationMap = () => {
                         width: '100%',
                         marginTop: '1rem',
                         padding: '12px',
-                        background: '#3A7BD5',
+                        background: 'linear-gradient(135deg, var(--showroom-cyan), var(--showroom-blue))',
                         color: 'white',
                         borderRadius: '12px',
                         textDecoration: 'none',

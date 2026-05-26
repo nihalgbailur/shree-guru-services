@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useLanguage } from '../App';
+import { useLanguage } from '../context/language';
 import GlassCard from './GlassCard';
 import { useScrollReveal } from '../hooks/usePremiumEffects';
 
@@ -44,7 +44,7 @@ const InfoGrid = () => {
     return (
         <div
             ref={gridRef}
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.5rem', marginTop: '1.5rem' }}
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', marginTop: 0 }}
         >
 
             {/* Digital Tasks */}
